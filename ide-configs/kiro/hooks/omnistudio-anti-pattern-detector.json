@@ -1,0 +1,13 @@
+{
+  "name": "OmniStudio Anti-Pattern Detector",
+  "version": "1.0.0",
+  "description": "Checks edited OmniScript metadata files for direct DataRaptor calls without an Integration Procedure wrapper. Flags the anti-pattern and suggests the correct architecture.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["**/*.os-meta.xml"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check this OmniScript metadata file for direct DataRaptor calls (DataRaptorExtract or DataRaptorPost actions without an Integration Procedure wrapper). The correct architecture is OmniScript -> Integration Procedure -> DataRaptor. If you find any direct DataRaptor actions in the OmniScript elements, flag it as an anti-pattern: 'Direct DataRaptor call detected. Wrap this in an Integration Procedure for reusability, error handling, and maintainability.' Suggest creating an IP wrapper."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "salesforce-ai-hub",
+  "version": "1.0.0",
+  "description": "AI-assisted Salesforce development framework with OmniStudio registry builder, anti-pattern detection, and IDE-agnostic rules",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "build:registry": "tsx src/omnistudio/cli/build-registry.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "fast-check": "3.22.0",
+    "glob": "11.0.0",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8",
+    "xml2js": "0.6.2",
+    "@types/xml2js": "0.4.14"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "OmniStudio Naming Validator",
+  "version": "1.0.0",
+  "description": "Validates newly created OmniStudio metadata file names against naming conventions.",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["**/*-meta.xml"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check if this newly created file is an OmniStudio metadata file (.os-meta.xml, .oip-meta.xml, .odt-meta.xml, .ouc-meta.xml). If so, validate the component name against naming conventions: IntegrationProcedure must be IP_{Domain}_{Action}, DataRaptor must be DR_{Object}_{Purpose}Extract, OmniScript must be OS_{SubType}_{Name}, FlexCard must be FC_{Domain}_{CardName}. If the name is non-compliant, flag it with the expected pattern and specific violation. If the file is not OmniStudio metadata, do nothing."
+  }
+}

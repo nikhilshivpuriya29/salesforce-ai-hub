@@ -1,0 +1,13 @@
+{
+  "name": "Deduplication Check Before Write",
+  "version": "1.0.0",
+  "description": "Before creating any new file, reminds the agent to check existing components in the local repo to prevent duplication.",
+  "when": {
+    "type": "preToolUse",
+    "toolTypes": ["write"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "DEDUPLICATION CHECK — Before writing this file, confirm you have verified:\n1. Does a similar component already exist in force-app/? (search file names and class contents)\n2. Is there legacy code in the same domain that should be extended instead?\n3. If this is a new Apex class, trigger, or field — have you checked for existing components with similar functionality?\n4. If following a legacy pattern — are you matching it exactly without modernizing?\n\nIf you have ALREADY performed these checks earlier in this session, proceed with the write.\n\nIf you have NOT checked yet, STOP and perform the deduplication check before writing. State what you found.\n\nIf the component already exists — REUSE or EXTEND it instead of creating new."
+  }
+}

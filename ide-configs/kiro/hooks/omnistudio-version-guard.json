@@ -1,0 +1,13 @@
+{
+  "name": "OmniStudio Version Guard",
+  "version": "1.0.0",
+  "description": "Warns when editing an active OmniStudio version. Suggests creating a new version instead.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["**/*-meta.xml"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check if this file is an active OmniStudio version by looking for IsActive=true in the metadata. If the file matches an OmniStudio metadata extension (.os-meta.xml, .oip-meta.xml, .odt-meta.xml, .ouc-meta.xml) and contains IsActive set to true, warn: 'You are modifying an active version. Consider creating a new version instead.' Suggest incrementing the version number. Do NOT block the modification - this is advisory only. If the file is not OmniStudio metadata or is not active, do nothing."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "OmniStudio Deployment Order Check",
+  "version": "1.0.0",
+  "description": "Validates deployment order when writing OmniStudio metadata files. Ensures DataRaptors are written before IPs, IPs before OmniScripts, and OmniScripts before FlexCards.",
+  "when": {
+    "type": "preToolUse",
+    "toolTypes": ["write"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "If this write operation targets an OmniStudio metadata file (.os-meta.xml, .oip-meta.xml, .odt-meta.xml, .ouc-meta.xml), validate the deployment order. The hierarchy is: DataRaptors must be written/deployed before Integration Procedures, IPs before OmniScripts, OmniScripts before FlexCards. Check if any dependencies of this component have not yet been written in this session. If a dependency violation is detected, warn: 'Deployment order violation: {component} depends on {dependency} which should be written first.' If no OmniStudio file is being written, do nothing."
+  }
+}

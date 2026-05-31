@@ -1,0 +1,13 @@
+{
+  "name": "Block Auto-Deploy",
+  "version": "1.0.0",
+  "description": "Prevents any sf deploy command from running without --dry-run flag. Deployment is always manual.",
+  "when": {
+    "type": "preToolUse",
+    "toolTypes": ["shell"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "DEPLOYMENT SAFETY CHECK: If the command being executed contains 'sf project deploy start' or 'sfdx force:source:deploy' WITHOUT the '--dry-run' flag, you MUST DENY this operation. Deployment to any environment is ALWAYS a manual step — never automatic. Only --dry-run validation is permitted. If the command includes --dry-run, it is safe to proceed. If it does NOT include --dry-run, respond with: 'ACCESS DENIED: Auto-deployment is blocked. Use --dry-run for validation only. Actual deployment must be done manually.'"
+  }
+}

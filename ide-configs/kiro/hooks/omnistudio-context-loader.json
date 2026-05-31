@@ -1,0 +1,12 @@
+{
+  "name": "OmniStudio Context Loader",
+  "version": "1.0.0",
+  "description": "When a prompt mentions OmniStudio keywords, loads the Component Registry into context for informed responses.",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check if the user's prompt mentions any OmniStudio keywords: OmniScript, Integration Procedure, DataRaptor, FlexCard, IP_, DR_, OS_, FC_, DataPack, vlocity, omni. If any keyword is found, load the Component Registry from .kiro/cache/omnistudio-registry.json into context. Use the registry data to provide informed responses about component locations, versions, dependencies, and relationships. If no OmniStudio keywords are found, do nothing."
+  }
+}

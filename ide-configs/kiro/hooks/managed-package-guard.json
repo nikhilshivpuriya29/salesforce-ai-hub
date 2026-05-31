@@ -1,0 +1,13 @@
+{
+  "name": "Managed Package Guard",
+  "version": "1.0.0",
+  "description": "Detects and blocks any attempt to modify managed package components (vlocity_cmt__, FSL__, SBQQ__, nCino__). Proposes alternatives instead.",
+  "when": {
+    "type": "preToolUse",
+    "toolTypes": ["write"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "MANAGED PACKAGE CHECK: Before writing this file, verify it does NOT modify any managed package component. If the file path or content contains namespaces 'vlocity_cmt__', 'FSL__', 'SBQQ__', or 'nCino__' being modified (not just referenced), you MUST DENY this write operation and respond with: 'ACCESS DENIED: Cannot modify managed package components directly. Propose alternative approaches: custom fields, extension points, junction objects, or custom wrapper classes.' If the file only REFERENCES managed package components (reading, querying) without modifying their metadata, it is safe to proceed."
+  }
+}

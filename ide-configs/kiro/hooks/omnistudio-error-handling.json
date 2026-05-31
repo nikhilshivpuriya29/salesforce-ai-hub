@@ -1,0 +1,13 @@
+{
+  "name": "OmniStudio IP Error Handling Check",
+  "version": "1.0.0",
+  "description": "Flags Integration Procedures without error handling (no Try/Catch or Response Action for failure).",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["**/*.oip-meta.xml"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check this Integration Procedure metadata file for error handling. Look for Try/Catch blocks or Response Action elements configured for failure scenarios. If neither is found, flag it: 'This Integration Procedure has no error handling. Add a Try/Catch block or a Response Action for failure scenarios. Error handling is required for all Integration Procedures to prevent silent failures and improve debugging.'"
+  }
+}

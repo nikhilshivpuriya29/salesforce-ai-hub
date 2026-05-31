@@ -1,0 +1,13 @@
+{
+  "name": "Lint Apex on Save",
+  "version": "1.0.0",
+  "description": "Runs static analysis checks on Apex files when saved, enforcing code quality standards.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["**/*.cls", "**/*.trigger"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The Apex file was just saved. Check it against these standards: no System.debug() in production paths, methods <= 50 lines, cyclomatic complexity <= 10, no SOQL/DML in loops, specific exception types only (no bare catch), with sharing enforced, no hardcoded IDs. Report any violations found with line numbers and suggested fixes."
+  }
+}
